@@ -1,0 +1,7 @@
+**/__pycache__/
+venv/
+voting/migrations/*
+.venv/
+.idea
+.directory/
+.pyc

@@ -1,0 +1,57 @@
+{% extends 'common/base.html' %}
+
+{% block title %}Create Vote - Simple Voting{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Создание опроса</h1>
+    <form method="post" class="poll-form" id="poll-form">
+        {% csrf_token %}
+
+        <label for="poll-title">Название опроса:</label>
+        <input type="text" id="poll-title" name="poll_title" placeholder="Введите название опроса" required>
+
+        <div id="options-container">
+            <label for="option-1">Вариант ответа 1:</label>
+            <input type="text" id="option-1" name="options[]" placeholder="Введите вариант ответа" required>
+
+            <label for="option-2">Вариант ответа 2:</label>
+            <input type="text" id="option-2" name="options[]" placeholder="Введите вариант ответа" required>
+        </div>
+
+        <button type="button" class="add-option-btn" id="add-option-btn">Добавить вариант ответа</button>
+        <div class="error-message" id="error-message">Вы не можете добавить больше 10 вариантов ответа!</div>
+
+        <button type="submit">Создать опрос</button>
+    </form>
+</div>
+
+<script>
+    const optionsContainer = document.getElementById('options-container');
+        const addOptionBtn = document.getElementById('add-option-btn');
+        const errorMessage = document.getElementById('error-message');
+        let optionCount = 2; // Start with 2 options
+
+        addOptionBtn.addEventListener('click', () => {
+            if (optionCount < 10) {
+                optionCount++;
+                const label = document.createElement('label');
+                label.setAttribute('for', `option-${optionCount}`);
+                label.textContent = `Вариант ответа ${optionCount}:`;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = `option-${optionCount}`;
+                input.name = 'options[]';
+                input.placeholder = 'Введите вариант ответа';
+                input.required = true;
+
+                optionsContainer.appendChild(label);
+                optionsContainer.appendChild(input);
+
+                errorMessage.style.display = 'none';
+            } else {
+                errorMessage.style.display = 'block';
+            }
+        });
+</script>
+{% endblock %}

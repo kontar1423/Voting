@@ -1,0 +1,66 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block title %}Home - Simple Voting{% endblock %}
+
+{% block content %}
+<div class="mainpage">
+    <div class="imageblock">
+        <h1 class="imgtexter">Немного о нашем сайте</h1>
+        <div class="img">
+            <img src="{% static 'img/choose.png' %}" class="image">
+            <div class="imgtext">
+                <p class="caption">Наш сайт с голосованиями — это удобный способ выразить своё мнение и привлечь внимание к важным вопросам. Они позволяют каждому человеку внести свой вклад в развитие общества и повлиять на принятие решений.</p>
+            </div>
+        </div>
+        <div class="img">
+            <img src="{% static 'img/choose1.jpg' %}" class="image">
+            <div class="imgtext">
+                <p class="caption">Преимущество нашего сайта в том, что он дает возможность каждому человеку высказать своё мнение и быть услышанным. Это позволяет обществу активно участвовать в решении важных вопросов.</p>
+            </div>
+        </div>
+        <div class="img">
+            <img src="{% static 'img/choose2.jpg' %}" class="image">
+            <div class="imgtext">
+                <p class="caption">Голосования на нашем сайте играют важную роль в формировании общественного мнения и повышении осведомлённости о важных проблемах.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="votenow indent">
+    <div class="textnow">
+        <h2>Попробуй проголосовать уже сейчас!</h2>
+    </div>
+
+    <div class="buttonsnow">
+        <a href="{% url 'index' %}">
+            <button type="button" class="btn btn-primary btn-large">Найти голосование</button>
+        </a>
+    </div>
+
+    <div class="createvote">
+        <a href="{% url 'create' %}">
+            <button type="button" class="btn btn-info btn-large">Создать голосование</button>
+        </a>
+    </div>
+</div>
+
+<div class="FAQ indent">
+    <div class="FAQtext">
+        <h2 class="FAQtext1">Часто задаваемые вопросы:</h2>
+        <h4 class="FAQtex">Q:Сколько на вашем сайте голосований</h4>
+        <h4 class="FAQtex">A:Их настолько много, что уже не сосчитать</h4>
+        <h4 class="FAQtex">Q:Сколько вы уже работаете</h4>
+        <h4 class="FAQtex">A:Целых 3 дня!</h4>
+    </div>
+    <div class="FAQimg">
+        <div class="image-scroller">
+            <img src="{% static 'img/faq1.png' %}" class="scroller-image">
+            <img src="{% static 'img/faq2.png' %}" class="scroller-image">
+        </div>
+        <button class="scroll-btn prev">&lt;</button>
+        <button class="scroll-btn next">&gt;</button>
+    </div>
+</div>
+{% endblock %}

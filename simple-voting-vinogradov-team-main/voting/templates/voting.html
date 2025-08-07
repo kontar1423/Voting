@@ -1,0 +1,15 @@
+{% extends 'common/base.html' %}
+
+{% block title %}All Votings{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center">All Votings</h1>
+<div class="cards">
+{% for voting in votings %}
+<div class="thumbnail card">
+    <a href="{% url 'voting' voting.id %}"><h1>{{ voting.name }}</h1></a>
+    <span>Создано {{ voting.created }}</span>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

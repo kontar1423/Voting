@@ -1,0 +1,23 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<h1 style="text-align: center">Результаты голосования</h1>
+
+<div style="margin: 10px">
+    <div class="progress progress-striped active">
+        {% for i,v in opts.items %}
+        <div class="bar" style="width: {% widthratio v total 1 %}%;">{{ i }}</div>
+        {% endfor %}
+    </div>
+    {% for i,v in opts.items %}
+    <span>{{ i }} - {{ v }}</span>
+    <br>
+    {% endfor %}
+</div>
+
+<script>
+    const obj = JSON.parse("{{ ratios }}");
+    $(".bar").each(function(idx) {
+        $(this).css("width", obj[idx] * 100 + "%")
+    });
+</script>
+{% endblock %}

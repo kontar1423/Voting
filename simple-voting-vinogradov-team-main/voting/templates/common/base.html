@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="{% static 'bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" media="screen">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://code.jquery.com/jquery.js"></script>
+    <title>{% block title %}Simple Voting{% endblock %}</title>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <form style="display: none;" action="{% url 'logout' %}" method="post" id="tb_logout">
+            {% csrf_token %}
+        </form>
+        
+        {% include 'common/topbar.html' %}
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <div class="footer indent">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>О нас</h3>
+                    <p>Simple Voting - ваш надежный партнер в организации онлайн-голосований. Мы стремимся сделать процесс голосования простым, безопасным и доступным для всех.</p>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Свяжитесь с нами</h3>
+                    <p><i class="fas fa-phone"></i> &nbsp; +7(111)111-11-11</p>
+                    <p><i class="fas fa-envelope"></i> &nbsp; info@simplevoting.com</p>
+                    <div class="social-icons">
+                        <a href="http://facebook.com"><i class="fab fa-facebook"></i></a>
+                        <a href="http://twitter.com"><i class="fab fa-twitter"></i></a>
+                        <a href="http://instagram.com"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Simple Voting. копирка фу.</p>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'bootstrap/js/bootstrap.min.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

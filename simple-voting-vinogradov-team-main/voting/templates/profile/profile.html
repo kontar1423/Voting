@@ -1,0 +1,12 @@
+{% extends 'common/base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+<div class="profile-container">
+    <h1>{{ username }}</h1>
+    <div class="profile-stats">
+        <div>Количество созданных опросов: <strong>{{ votes_count }}</strong></div>
+        <div>Количество пройденных опросов: <strong>0</strong></div>
+    </div>
+</div>
+{% endblock %}

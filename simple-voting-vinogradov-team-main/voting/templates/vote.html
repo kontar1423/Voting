@@ -1,0 +1,145 @@
+{% extends 'common/base.html' %}
+
+{% block title %}{{ voting.name }}{% endblock %}
+
+{% block extra_head %}
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f7f6f2; 
+        color: #4a4a4a; 
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .voting-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #6b6b6b;
+    }
+
+    .voting-form {
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .voting-form h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #4a4a4a;
+    }
+
+    .voting-form label {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #4a4a4a;
+        text-align: left;
+    }
+
+    .voting-form input[type="radio"] {
+        margin-right: 10px;
+    }
+
+    .voting-form button {
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    .voting-form button:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+    }
+
+    .voting-form button:hover:not(:disabled) {
+        background-color: #0056b3;
+    }
+
+    .error-message {
+        color: red;
+        font-size: 14px;
+        margin-bottom: 10px;
+        display: none;
+    }
+
+    .success-message {
+        color: green;
+        font-size: 16px;
+        margin-top: 20px;
+        display: none;
+    }
+    .arrow-buttons {
+        display: flex;
+        justify-content: center;
+        margin-top: 15px;
+        gap: 10px;
+    }
+
+    .arrow-button {
+        background-color: #007bff;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .arrow-button:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="voting-container">
+    <h1>{{ name }}</h1>
+    <form method="post" class="voting-form" id="voting-form">
+        {% csrf_token %}
+        <h3>Выберите один из вариантов:</h3>
+
+        {% for option in options %}
+        <label>
+            <input type="radio" name="option" value="{{ forloop.counter }}">
+            {{ option }}
+        </label>
+        {% endfor %}
+
+        <div class="error-message" id="error-message">Вы уже проголосовали!</div>
+        <input type="submit" id="vote-button" value="Голосовать">
+        <!-- <div class="arrow-buttons">
+            <button type="button" id="left-arrow" class="arrow-button">⬅️</button>
+            <button type="button" id="right-arrow" class="arrow-button">➡️</button>
+        </div> -->
+        <div class="success-message" id="success-message">Спасибо за ваш голос!</div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+
+{% endblock %}
